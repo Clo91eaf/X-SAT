@@ -1,3 +1,4 @@
+#include <set>
 #include <unordered_set>
 
 #include "solver.h"
@@ -154,7 +155,9 @@ int CSat::resolve_var(VRef vref, bool test) {
         for(CRef n_clause_ref : neg_clauses) {
             Clause &n_clause = clauseDB[n_clause_ref];
             
-            std::unordered_set<int> resolved_lits;
+            // resolved_lits: iterated to write literal order into resolved clause;
+            // order affects which literals become watched. Use ordered set for determinism.
+            std::set<int> resolved_lits;
 
             bool has_complementary = false;
 

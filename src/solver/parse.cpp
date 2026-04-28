@@ -112,6 +112,8 @@ void CSat::parse_aig(const char *filename) {
     num_ands = 0;
     num_xors = 0;
 
+    // unused_vars: declared but never populated or iterated; dead variable.
+    // Kept as unordered_set (lookup-only if ever used).
     std::unordered_set<int> unused_vars;
 
     printf("c ---------------- AIG-reader -------------------\n");
@@ -120,6 +122,8 @@ void CSat::parse_aig(const char *filename) {
         enum { XOR, AND } type;
         int fanin_lit0;
         int fanin_lit1;
+        // fanouts: insert/erase/size only; no range iteration over the set itself.
+        // Kept as unordered_set for performance.
         std::unordered_set<int> fanouts;
         int deleted = 0;
         int is_output = 0;
@@ -183,6 +187,8 @@ void CSat::parse_aig(const char *filename) {
     alloc_memory(num_vars);
 
     // 重排所有编号（这里有可能可以优化一下内存布局）
+    // id_map: lookup/insert only via ID macro (count + []); no range iteration.
+    // Kept as unordered_map for performance.
     std::unordered_map<int, int> id_map;
     int __id = 0;
 

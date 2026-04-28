@@ -10,7 +10,12 @@ class RaQueue {
 public:
 
 std::list<T> elements; 
+// index: lookup-only (find/erase/insert/[]); iteration order does not affect
+// solver state (actual VMTF iteration is over `elements`, a std::list).
+// Kept as unordered_map for performance.
 std::unordered_map<T, typename std::list<T>::iterator> index;
+// stamp_map: lookup-only ([] for read/write); no range iteration.
+// Kept as unordered_map for performance.
 std::unordered_map<T, int> stamp_map;
 int *value;
 

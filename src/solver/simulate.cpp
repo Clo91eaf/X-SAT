@@ -86,6 +86,8 @@ void CSat::cal_topo() {
         q.push(i);
     }
 
+    // num_fanin_assigned: lookup/update only ([] and count); no range iteration.
+    // Kept as unordered_map for performance.
     std::unordered_map<int, int> num_fanin_assigned;
 
     while(!q.empty()) {
@@ -110,6 +112,9 @@ void CSat::simulate() {
 
     printf("round: %d\n", round);
 
+    // pos_cnt, neg_cnt: indexed by integer var id (not iterated by key); final
+    // read is via ordered for-loop over [1..num_vars]. Lookup-only; no key-order
+    // dependency. Kept as unordered_map for performance.
     std::unordered_map<int, int> pos_cnt;
     std::unordered_map<int, int> neg_cnt;
 

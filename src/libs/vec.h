@@ -134,6 +134,8 @@ void vec<T>::growTo(int size, const T& pad) {
 template<class T>
 void vec<T>::unique() {
     if (sz <= 1) return;  // No duplicates possible in a vec with 0 or 1 element
+    // seen: find/insert only for deduplication; no range iteration over the set.
+    // Kept as unordered_set for performance.
     std::unordered_set<T> seen;
     int new_sz = 0;
     for (int i = 0; i < sz; ++i) {

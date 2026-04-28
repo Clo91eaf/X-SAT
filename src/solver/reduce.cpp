@@ -9,6 +9,8 @@ void CSat::shrink_clauses() {
 
     ClauseDB new_clauseDB(clauseDB.capacity);
 
+    // reduce_map: lookup-only via count() and []; outer iteration is over
+    // contiguous index arrays (not over this map). Kept as unordered_map for performance.
     std::unordered_map<CRef, CRef> reduce_map;
 
     for(int i=0; i<clauseDB.clauses.size(); i++) {

@@ -133,6 +133,8 @@ public:
     int *injheap;
 
     vec<int> *assgined_vars_by_level;
+    // cwatches: allocated but never accessed (dead field); no iteration over contents.
+    // Kept as unordered_set for performance (lookup-only if ever used).
     std::unordered_set<int> *cwatches;
 
     struct Watcher {
