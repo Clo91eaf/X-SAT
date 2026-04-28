@@ -1,15 +1,16 @@
 #include <cmath>
+#include <string>
 
 #include "solver.h"
 #include "trace.h"
 
 int CSat::solve() {
 
-	build_data_structure();
-
 	TRACE_EMIT("PARSE vars=%d inputs=%d ands=%d xors=%d",
 	           num_vars, num_inputs, num_ands, num_xors);
 	TRACE_FLUSH();
+
+	build_data_structure();
 
 	printf("c num_clauses: %d\n", clauseDB.size());
 
@@ -55,6 +56,7 @@ int CSat::solve() {
 
 	// start search
 	for (int i = 0; i < outputs.size(); i++) {
+		TRACE_EMIT("OUT_FORCE lit=%d", outputs[i]);
 		assign(outputs[i], 0, std::make_pair(0, -3));
 	}
 
@@ -148,6 +150,7 @@ int CSat::solve() {
 				assign(learn[0], backtrack_level, std::make_pair(notlit(learn[1]), -1));
 			} else {
 				CRef cref = add_learning_clause(lbd, cipher_cnt);
+				TRACE_EMIT("LEARN cref=%d lbd=%d", (int)cref, lbd);
 				bump_clause(clauseDB[cref], 1);
 				assign(learn[0], backtrack_level, std::make_pair(cref, -4));
 			}

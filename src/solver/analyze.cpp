@@ -1,4 +1,6 @@
 #include "solver.h"
+#include "trace.h"
+#include <string>
 
 int CSat::analyze(int &lbd,int &cipher_cnt)
 { // First-UIP
@@ -128,6 +130,16 @@ int CSat::analyze(int &lbd,int &cipher_cnt)
   if (lbd_queue_pos == 50)
     lbd_queue_pos = 0;
   slow_lbd_sum += (lbd > 50 ? 50 : lbd);
+
+  {
+    std::string lits;
+    for (int i = 0; i < (int)learn.size(); i++) {
+      if (i) lits += ",";
+      lits += std::to_string(learn[i]);
+    }
+    TRACE_EMIT("ANALYZE_LEARN lits=%s lbd=%d bt_level=%d",
+               lits.c_str(), lbd, backtrack_level);
+  }
 
   return backtrack_level;
 }

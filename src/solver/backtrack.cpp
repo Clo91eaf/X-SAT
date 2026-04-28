@@ -1,10 +1,17 @@
 #include "solver.h"
+#include "trace.h"
 
 void CSat::backtrack(int backtrack_level) {
 
     // printf(">> back to %d\n", backtrack_level);
 
     if (pos_in_trail.size() <= backtrack_level) return;
+
+    {
+      int unassigned = (int)trail.size() - (int)pos_in_trail[backtrack_level];
+      TRACE_EMIT("BACKTRACK from=%d to=%d unassigned=%d",
+                 (int)pos_in_trail.size(), backtrack_level, unassigned);
+    }
 
     for (int i = trail.size() - 1; i >= pos_in_trail[backtrack_level]; i--) {
 

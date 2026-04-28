@@ -1,6 +1,7 @@
 #include <cassert>
 
 #include "solver.h"
+#include "trace.h"
 
 void CSat::bump_var(int var, double coeff) {
 
@@ -25,6 +26,8 @@ void CSat::bump_var(int var, double coeff) {
     } else if(branchMode == BranchMode::VSIDS) {
         if (heap.inHeap(var)) heap.update(var);
     }
+    TRACE_EMIT("BUMP_VAR var=%d coeff=%.12e act_after=%.16e",
+               var, coeff, var_activity[var]);
 }
 
 void CSat::heap_insert(int gate_id) {

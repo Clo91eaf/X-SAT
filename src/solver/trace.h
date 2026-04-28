@@ -11,7 +11,7 @@ void emit_raw(const char* line);
 void flush();
 
 #define TRACE_EMIT(...) do { \
-    char _buf[512]; \
+    char _buf[8192]; \
     std::snprintf(_buf, sizeof(_buf), __VA_ARGS__); \
     csat_trace::emit_raw(_buf); \
 } while(0)

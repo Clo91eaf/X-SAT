@@ -1,4 +1,5 @@
 #include "solver.h"
+#include "trace.h"
 
 int CSat::propagate()
 {
@@ -14,7 +15,9 @@ int CSat::propagate()
     for(int target_lit : watches_bin[lit_id]) {
       if(value[target_lit] == 0) {
         assign(target_lit, level, std::make_pair(lit_id, -1));
+        TRACE_EMIT("PROP_BIN trail=%d lit=%d src_lit=%d", (int)trail.size(), target_lit, lit_id);
       } else if(value[target_lit] == -1) {
+        TRACE_EMIT("CONFLICT cref=0");
         conflict.clear();
         conflict.push(notlit(lit_id));
         conflict.push(target_lit);
@@ -60,16 +63,18 @@ int CSat::propagate()
         if(value[clause[0]] == 0) {
           assign(clause[0], assigned[lit2pvar(lit_id)].level,
                  std::make_pair(cref, -4));
+          TRACE_EMIT("PROP_TER trail=%d lit=%d cref=%d", (int)trail.size(), clause[0], (int)cref);
         } else {
           while (tri_i < tri_end)
                     *tri_j++ = *tri_i++;
           ws_tri.shrink_(tri_i - tri_j);
+          TRACE_EMIT("CONFLICT cref=%d", (int)cref);
           conflict.clear();
           for (int r = 0; r < clause.size; r++)
           {
             conflict.push(clause[r]);
           }
-          return 0; 
+          return 0;
         }
     }
 
@@ -132,6 +137,7 @@ int CSat::propagate()
           while (i < end)
                     *j++ = *i++;
           ws.shrink_(i - j);
+          TRACE_EMIT("CONFLICT cref=%d", (int)cref);
           conflict.clear();
           for (int r = 0; r < clause.size; r++)
           {
@@ -139,9 +145,11 @@ int CSat::propagate()
           }
           return 0;
         }
-        else
+        else {
           assign(clause[0], assigned[lit2pvar(lit_id)].level,
                  std::make_pair(cref, -4));
+          TRACE_EMIT("PROP_GEN trail=%d lit=%d cref=%d", (int)trail.size(), clause[0], (int)cref);
+        }
       }
     }
     ws.shrink_(i - j);

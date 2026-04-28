@@ -1,4 +1,5 @@
 #include "solver.h"
+#include "trace.h"
 
 #include <algorithm>
 #include <vector>
@@ -174,6 +175,8 @@ int CSat::branchJfontierMode() {
     int lit = makelit(decide_vref, phase);
 
     assign(lit, pos_in_trail.size(), std::make_pair(0, -2));
+    TRACE_EMIT("DECISION level=%d lit=%d act=%.16e",
+               (int)pos_in_trail.size(), lit, var_activity[decide_vref]);
 
     if(is_jreason(g) && is_jnode(g)) {
       if(!injheap[g]) heap_insert(g);
@@ -210,6 +213,8 @@ int CSat::branchVsidsMode() {
 
     int lit = makelit(next, phase);
     assign(lit, pos_in_trail.size(), std::make_pair(0, -2));
+    TRACE_EMIT("DECISION level=%d lit=%d act=%.16e",
+               (int)pos_in_trail.size(), lit, var_activity[next]);
     return 0;
 }
 
@@ -251,6 +256,8 @@ int CSat::branchVmtfMode() {
   assign(lit, pos_in_trail.size(), std::make_pair(0, -2));
 
   // printf("decide: %d\n", lit);
+  TRACE_EMIT("DECISION level=%d lit=%d act=%.16e",
+             (int)pos_in_trail.size(), lit, var_activity[vref]);
 
   return 0;
 }

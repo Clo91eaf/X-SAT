@@ -1,9 +1,11 @@
 #include "solver.h"
 #include "rng.h"
+#include "trace.h"
 #include <algorithm>
 #include <cassert>
 #include <chrono>
 #include <iostream>
+#include <string>
 
 CSat::~CSat() {
 	delete[] var_stamp;
@@ -83,6 +85,7 @@ void CSat::bump_clause(Clause &cls, double coeff) {
 		}
 		clause_inc *= 1e-100;
 	}
+	TRACE_EMIT("BUMP_CLAUSE cref=%d coeff=%.12e", cls.id, coeff);
 }
 
 void CSat::assign(int lit, int level, std::pair<int, int> reason) {
@@ -140,6 +143,11 @@ void CSat::build_data_structure() {
 			c1[0] = (out ^ 1); c1[1] = i1;
 			c2[0] = out; c2[1] = (i0 ^ 1); c2[2] = (i1 ^ 1);
 			var.clauses.push(cr0); var.clauses.push(cr1); var.clauses.push(cr2);
+#ifdef TRACE_ENABLE
+			TRACE_EMIT("GATE_CLAUSE id=%d len=2 lits=%d,%d", (int)cr0, c0[0], c0[1]);
+			TRACE_EMIT("GATE_CLAUSE id=%d len=2 lits=%d,%d", (int)cr1, c1[0], c1[1]);
+			TRACE_EMIT("GATE_CLAUSE id=%d len=3 lits=%d,%d,%d", (int)cr2, c2[0], c2[1], c2[2]);
+#endif
 		} else {
 			assert(var.type == XOR);
 			CRef cr0, cr1, cr2, cr3;
@@ -153,6 +161,12 @@ void CSat::build_data_structure() {
 			c3[0] = (out ^ 1); c3[1] = (i0 ^ 1); c3[2] = (i1 ^ 1);
 			var.clauses.push(cr0); var.clauses.push(cr1);
 			var.clauses.push(cr2); var.clauses.push(cr3);
+#ifdef TRACE_ENABLE
+			TRACE_EMIT("GATE_CLAUSE id=%d len=3 lits=%d,%d,%d", (int)cr0, c0[0], c0[1], c0[2]);
+			TRACE_EMIT("GATE_CLAUSE id=%d len=3 lits=%d,%d,%d", (int)cr1, c1[0], c1[1], c1[2]);
+			TRACE_EMIT("GATE_CLAUSE id=%d len=3 lits=%d,%d,%d", (int)cr2, c2[0], c2[1], c2[2]);
+			TRACE_EMIT("GATE_CLAUSE id=%d len=3 lits=%d,%d,%d", (int)cr3, c3[0], c3[1], c3[2]);
+#endif
 		}
 	}
 }
@@ -187,15 +201,22 @@ void CSat::restart() {
 	fast_lbd_sum = lbd_queue_size = lbd_queue_pos = 0;
 	backtrack(0);
 	int phase_rand = csat_rng::next_rand() % 100; // probabilistic rephasing
-	if ((phase_rand -= 60) < 0)
+	int original_phase_rand = phase_rand;
+	if ((phase_rand -= 60) < 0) {
 		for (int i = 1; i <= num_vars; i++)
 			saved[i] = local_best[i];
-	else if ((phase_rand -= 5) < 0)
+		TRACE_EMIT("RESTART rephase=restore rng_val=%d", original_phase_rand);
+	} else if ((phase_rand -= 5) < 0) {
 		for (int i = 1; i <= num_vars; i++)
 			saved[i] = -local_best[i];
-	else if ((phase_rand -= 10) < 0)
+		TRACE_EMIT("RESTART rephase=negate rng_val=%d", original_phase_rand);
+	} else if ((phase_rand -= 10) < 0) {
 		for (int i = 1; i <= num_vars; i++)
 			saved[i] = csat_rng::next_rand() % 2 ? 1 : -1;
+		TRACE_EMIT("RESTART rephase=random rng_val=%d", original_phase_rand);
+	} else {
+		TRACE_EMIT("RESTART rephase=keep rng_val=%d", original_phase_rand);
+	}
 }
 
 void CSat::rephase() { 

@@ -1,6 +1,7 @@
 #include <algorithm>
 
 #include "solver.h"
+#include "trace.h"
 
 
 void CSat::shrink_clauses() {
@@ -103,7 +104,9 @@ void CSat::reduce() {
     });
 
     int save_per=OPT(reduce_per);
-    for(int i=tmp_sort.size()  * save_per / 100; i<tmp_sort.size(); i++) {
+    int kept_count = (int)(tmp_sort.size() * save_per / 100);
+    int deleted_count = (int)tmp_sort.size() - kept_count;
+    for(int i=kept_count; i<(int)tmp_sort.size(); i++) {
       clauseDB.free(tmp_sort[i].second);
     }
 
@@ -119,10 +122,12 @@ void CSat::reduce() {
         watches[lit].setsize(new_sz);
     }
 
+    TRACE_EMIT("REDUCE deleted=%d kept=%d", deleted_count, kept_count);
+
     // check garbage
 
     if((double)clauseDB.wasted/clauseDB.end_index < 0.2) return;
 
     shrink_clauses();
-    
+
 }
