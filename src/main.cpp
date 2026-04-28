@@ -1,7 +1,9 @@
 #include "solver/solver.h"
+#include "solver/rng.h"
 #include "conf/options.hpp"
 int main(int argc, char **argv) {
     INIT_ARGS(argc, argv);
+    csat_rng::seed(OPT(seed));
     __gloabal_options.print_change();
 
     CSat csat;
