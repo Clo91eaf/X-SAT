@@ -100,7 +100,8 @@ void CSat::reduce() {
 
     std::sort(tmp_sort.begin(), tmp_sort.end(), [](const std::pair<Clause*, CRef> lhs, const std::pair<Clause*, CRef> rhs){
           if(lhs.first->lbd != rhs.first->lbd) return lhs.first->lbd < rhs.first->lbd;
-          return lhs.first->activity > rhs.first->activity;
+          if(lhs.first->activity != rhs.first->activity) return lhs.first->activity > rhs.first->activity;
+          return lhs.second < rhs.second;
     });
 
     int save_per=OPT(reduce_per);
