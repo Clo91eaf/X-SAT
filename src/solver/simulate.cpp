@@ -1,6 +1,7 @@
 #include <unordered_map>
 
 #include "solver.h"
+#include "rng.h"
 
 void CSat::lut_simulate() {
 
@@ -115,7 +116,7 @@ void CSat::simulate() {
     for(int r = 1; r <= round; r++) {
         // randomly set input vector
         for(int i=1; i<=num_inputs; i++) {
-            VAR(i).value = rand() % 2;
+            VAR(i).value = csat_rng::next_rand() % 2;
         }
         // simulate
         for(VRef vref : topo) {

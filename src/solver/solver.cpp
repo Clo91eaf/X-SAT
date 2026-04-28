@@ -1,4 +1,5 @@
 #include "solver.h"
+#include "rng.h"
 #include <algorithm>
 #include <cassert>
 #include <chrono>
@@ -185,7 +186,7 @@ CRef CSat::add_learning_clause(int lbd, int cipher_cnt) {
 void CSat::restart() {
 	fast_lbd_sum = lbd_queue_size = lbd_queue_pos = 0;
 	backtrack(0);
-	int phase_rand = rand() % 100; // probabilistic rephasing
+	int phase_rand = csat_rng::next_rand() % 100; // probabilistic rephasing
 	if ((phase_rand -= 60) < 0)
 		for (int i = 1; i <= num_vars; i++)
 			saved[i] = local_best[i];
@@ -194,7 +195,7 @@ void CSat::restart() {
 			saved[i] = -local_best[i];
 	else if ((phase_rand -= 10) < 0)
 		for (int i = 1; i <= num_vars; i++)
-			saved[i] = rand() % 2 ? 1 : -1;
+			saved[i] = csat_rng::next_rand() % 2 ? 1 : -1;
 }
 
 void CSat::rephase() { 
