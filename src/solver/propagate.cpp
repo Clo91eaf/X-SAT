@@ -63,12 +63,12 @@ int CSat::propagate()
         if(value[clause[0]] == 0) {
           assign(clause[0], assigned[lit2pvar(lit_id)].level,
                  std::make_pair(cref, -4));
-          TRACE_EMIT("PROP_TER trail=%d lit=%d cref=%d", (int)trail.size(), clause[0], (int)cref);
+          TRACE_EMIT("PROP_TER trail=%d lit=%d cref=%d", (int)trail.size(), clause[0], clause.id);
         } else {
           while (tri_i < tri_end)
                     *tri_j++ = *tri_i++;
           ws_tri.shrink_(tri_i - tri_j);
-          TRACE_EMIT("CONFLICT cref=%d", (int)cref);
+          TRACE_EMIT("CONFLICT cref=%d", clause.id);
           conflict.clear();
           for (int r = 0; r < clause.size; r++)
           {
@@ -137,7 +137,7 @@ int CSat::propagate()
           while (i < end)
                     *j++ = *i++;
           ws.shrink_(i - j);
-          TRACE_EMIT("CONFLICT cref=%d", (int)cref);
+          TRACE_EMIT("CONFLICT cref=%d", clause.id);
           conflict.clear();
           for (int r = 0; r < clause.size; r++)
           {
@@ -148,7 +148,7 @@ int CSat::propagate()
         else {
           assign(clause[0], assigned[lit2pvar(lit_id)].level,
                  std::make_pair(cref, -4));
-          TRACE_EMIT("PROP_GEN trail=%d lit=%d cref=%d", (int)trail.size(), clause[0], (int)cref);
+          TRACE_EMIT("PROP_GEN trail=%d lit=%d cref=%d", (int)trail.size(), clause[0], clause.id);
         }
       }
     }

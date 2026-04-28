@@ -150,7 +150,7 @@ int CSat::solve() {
 				assign(learn[0], backtrack_level, std::make_pair(notlit(learn[1]), -1));
 			} else {
 				CRef cref = add_learning_clause(lbd, cipher_cnt);
-				TRACE_EMIT("LEARN cref=%d lbd=%d", (int)cref, lbd);
+				TRACE_EMIT("LEARN cref=%d lbd=%d", clauseDB[cref].id, lbd);
 				bump_clause(clauseDB[cref], 1);
 				assign(learn[0], backtrack_level, std::make_pair(cref, -4));
 			}

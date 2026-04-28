@@ -144,9 +144,9 @@ void CSat::build_data_structure() {
 			c2[0] = out; c2[1] = (i0 ^ 1); c2[2] = (i1 ^ 1);
 			var.clauses.push(cr0); var.clauses.push(cr1); var.clauses.push(cr2);
 #ifdef TRACE_ENABLE
-			TRACE_EMIT("GATE_CLAUSE id=%d len=2 lits=%d,%d", (int)cr0, c0[0], c0[1]);
-			TRACE_EMIT("GATE_CLAUSE id=%d len=2 lits=%d,%d", (int)cr1, c1[0], c1[1]);
-			TRACE_EMIT("GATE_CLAUSE id=%d len=3 lits=%d,%d,%d", (int)cr2, c2[0], c2[1], c2[2]);
+			TRACE_EMIT("GATE_CLAUSE id=%d len=2 lits=%d,%d", clauseDB[cr0].id, c0[0], c0[1]);
+			TRACE_EMIT("GATE_CLAUSE id=%d len=2 lits=%d,%d", clauseDB[cr1].id, c1[0], c1[1]);
+			TRACE_EMIT("GATE_CLAUSE id=%d len=3 lits=%d,%d,%d", clauseDB[cr2].id, c2[0], c2[1], c2[2]);
 #endif
 		} else {
 			assert(var.type == XOR);
@@ -162,10 +162,10 @@ void CSat::build_data_structure() {
 			var.clauses.push(cr0); var.clauses.push(cr1);
 			var.clauses.push(cr2); var.clauses.push(cr3);
 #ifdef TRACE_ENABLE
-			TRACE_EMIT("GATE_CLAUSE id=%d len=3 lits=%d,%d,%d", (int)cr0, c0[0], c0[1], c0[2]);
-			TRACE_EMIT("GATE_CLAUSE id=%d len=3 lits=%d,%d,%d", (int)cr1, c1[0], c1[1], c1[2]);
-			TRACE_EMIT("GATE_CLAUSE id=%d len=3 lits=%d,%d,%d", (int)cr2, c2[0], c2[1], c2[2]);
-			TRACE_EMIT("GATE_CLAUSE id=%d len=3 lits=%d,%d,%d", (int)cr3, c3[0], c3[1], c3[2]);
+			TRACE_EMIT("GATE_CLAUSE id=%d len=3 lits=%d,%d,%d", clauseDB[cr0].id, c0[0], c0[1], c0[2]);
+			TRACE_EMIT("GATE_CLAUSE id=%d len=3 lits=%d,%d,%d", clauseDB[cr1].id, c1[0], c1[1], c1[2]);
+			TRACE_EMIT("GATE_CLAUSE id=%d len=3 lits=%d,%d,%d", clauseDB[cr2].id, c2[0], c2[1], c2[2]);
+			TRACE_EMIT("GATE_CLAUSE id=%d len=3 lits=%d,%d,%d", clauseDB[cr3].id, c3[0], c3[1], c3[2]);
 #endif
 		}
 	}

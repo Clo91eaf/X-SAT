@@ -75,7 +75,9 @@ CRef allocate(int size) {
     CRef res = end_index;
     end_index += need_space;
     Clause* clause_ptr = new (&memory[res]) Clause(size);
-    clause_ptr->id = res;
+    // Sequential trace id (matches Rust's CRef.idx() = clauses.len()).
+    // The cref byte-offset (`res`) is kept internally but NOT used for trace IDs.
+    clause_ptr->id = (int)clauses.size();
     clauses.push_back(res);
     return res;
 }
