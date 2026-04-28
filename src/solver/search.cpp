@@ -1,10 +1,15 @@
 #include <cmath>
 
 #include "solver.h"
+#include "trace.h"
 
 int CSat::solve() {
 
 	build_data_structure();
+
+	TRACE_EMIT("PARSE vars=%d inputs=%d ands=%d xors=%d",
+	           num_vars, num_inputs, num_ands, num_xors);
+	TRACE_FLUSH();
 
 	printf("c num_clauses: %d\n", clauseDB.size());
 

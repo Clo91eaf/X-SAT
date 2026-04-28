@@ -1,9 +1,11 @@
 #include "solver/solver.h"
 #include "solver/rng.h"
+#include "solver/trace.h"
 #include "conf/options.hpp"
 int main(int argc, char **argv) {
     INIT_ARGS(argc, argv);
     csat_rng::seed(OPT(seed));
+    csat_trace::open(OPT(trace));
     __gloabal_options.print_change();
 
     CSat csat;
@@ -29,5 +31,6 @@ int main(int argc, char **argv) {
 
     printf("c num_conlicts: %d \n", csat.conflicts);
   //  printf("c num_conlicts: %d  res=%d\n", S->conflicts,res);
+    csat_trace::flush();
     return 0;
 }
